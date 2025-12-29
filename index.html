@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>即売会 在庫（オフライン）</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#111111" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">即売会 在庫（オフライン）</div>
+    <button id="btnBackup" class="ghost">バックアップ</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="sell">販売</button>
+    <button class="tab" data-tab="stock">在庫</button>
+    <button class="tab" data-tab="history">履歴</button>
+    <button class="tab" data-tab="settings">設定</button>
+  </nav>
+
+  <main>
+    <!-- 販売 -->
+    <section id="tab-sell" class="panel">
+      <div class="card">
+        <div class="row">
+          <input id="searchSell" class="input" placeholder="商品検索（例：アクキー）" />
+          <button id="btnClearCart" class="ghost">カートクリア</button>
+        </div>
+        <div id="sellList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <h2>カート</h2>
+        <div id="cartList" class="cart"></div>
+
+        <div class="row between">
+          <div class="total">合計: <span id="totalPrice">0</span> 円</div>
+          <button id="btnCheckout" class="primary">販売確定</button>
+        </div>
+        <div id="sellMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- 在庫 -->
+    <section id="tab-stock" class="panel hidden">
+      <div class="card">
+        <div class="row">
+          <input id="searchStock" class="input" placeholder="商品検索" />
+          <button id="btnNewProduct" class="primary">＋商品追加</button>
+        </div>
+        <div id="stockList" class="list"></div>
+      </div>
+    </section>
+
+    <!-- 履歴 -->
+    <section id="tab-history" class="panel hidden">
+      <div class="card">
+        <div class="row">
+          <button id="btnReloadHistory" class="ghost">更新</button>
+          <button id="btnExportCsv" class="ghost">CSV出力</button>
+          <button id="btnResetToday" class="ghost danger">今日だけクリア</button>
+        </div>
+        <div id="historyList" class="history"></div>
+      </div>
+    </section>
+
+    <!-- 設定 -->
+    <section id="tab-settings" class="panel hidden">
+      <div class="card">
+        <h2>初期データ</h2>
+        <p class="hint">初回のみ、サンプル商品を投入できます（いつでも削除可）。</p>
+        <button id="btnSeed" class="primary">サンプル投入</button>
+        <hr />
+        <h2>データ管理</h2>
+        <p class="hint">IndexedDBに保存されています。バックアップ推奨。</p>
+        <div class="row">
+          <button id="btnExportJson" class="ghost">JSONバックアップ</button>
+          <label class="filebtn">
+            JSON復元
+            <input id="fileImportJson" type="file" accept="application/json" />
+          </label>
+        </div>
+        <hr />
+        <h2>全削除</h2>
+        <button id="btnWipeAll" class="ghost danger">全データ削除</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 商品編集モーダル -->
+  <div id="modal" class="modal hidden">
+    <div class="modalCard">
+      <h2 id="modalTitle">商品</h2>
+      <div class="grid">
+        <label>商品名</label><input id="mName" class="input" />
+        <label>価格（円）</label><input id="mPrice" class="input" inputmode="numeric" />
+        <label>在庫</label><input id="mStock" class="input" inputmode="numeric" />
+        <label>SKU（任意）</label><input id="mSku" class="input" />
+      </div>
+      <div class="row between">
+        <button id="btnDeleteProduct" class="ghost danger">削除</button>
+        <div class="row">
+          <button id="btnCancel" class="ghost">キャンセル</button>
+          <button id="btnSave" class="primary">保存</button>
+        </div>
+      </div>
+      <div id="modalMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
